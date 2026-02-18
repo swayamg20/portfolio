@@ -27,11 +27,195 @@ This repository contains tools to generate sitemaps for the [Magic UI](https://m
 └── README.md                # This file
 ```
 
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js**: version 18.0.0 or higher ([Download](https://nodejs.org/))
+- **npm**: version 9.0.0 or higher (comes with Node.js)
+- **Git**: For cloning the repository
+
+Verify your installations:
+```bash
+node --version  # Should be 18.0.0+
+npm --version   # Should be 9.0.0+
+```
+
 ## Installation
 
-### For Utility Scripts
+### Option 1: Quick Start (Recommended)
+
+Clone and set up everything in one go:
+
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd magic-ui-portfolio-project
+
+# Install root dependencies and portfolio dependencies
+npm install
+npm run portfolio:install
+
+# Download component markdown files (71 components)
+npm run download
+
+# Start the portfolio development server
+npm run portfolio:dev
+```
+
+The portfolio will be available at `http://localhost:3000`
+
+### Option 2: Step-by-Step Installation
+
+#### 1. Clone the Repository
+```bash
+git clone <your-repo-url>
+cd magic-ui-portfolio-project
+```
+
+#### 2. Install Root Dependencies
 ```bash
 npm install
+```
+
+This installs:
+- `xmlbuilder2` - For sitemap generation
+- `gh-pages` - For deployment
+- `prettier` - Code formatting
+
+#### 3. Install Portfolio Dependencies
+```bash
+cd portfolio
+npm install
+```
+
+Or from the root directory:
+```bash
+npm run portfolio:install
+```
+
+This installs the Next.js portfolio dependencies including:
+- Next.js 14
+- React 18
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Radix UI components
+- And more (see `portfolio/package.json`)
+
+#### 4. Download Component Markdowns (Optional but Recommended)
+```bash
+npm run download
+```
+
+This downloads all 71 component documentation files from Magic UI into `portfolio/content/`
+
+#### 5. Verify Installation
+```bash
+# From root directory
+npm run portfolio:dev
+```
+
+Open `http://localhost:3000` to see the portfolio running.
+
+### Option 3: Portfolio Only
+
+If you only want to work on the portfolio website:
+
+```bash
+cd portfolio
+npm install
+npm run dev
+```
+
+## Post-Installation Setup
+
+### Generate Sitemaps (Optional)
+```bash
+npm run generate
+```
+
+This creates SEO-optimized sitemaps in the `scripts/sitemaps/` folder.
+
+### Environment Variables
+
+Currently no environment variables are required. If you need to customize:
+
+1. Create `.env.local` in the portfolio directory:
+```bash
+cd portfolio
+touch .env.local
+```
+
+2. Add any custom configuration:
+```env
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
+
+## Troubleshooting
+
+### Common Issues
+
+**Problem**: `npm install` fails with dependency errors
+
+**Solution**: Clear npm cache and try again
+```bash
+npm cache clean --force
+rm -rf node_modules package-lock.json
+npm install
+```
+
+**Problem**: Port 3000 is already in use
+
+**Solution**: Use a different port
+```bash
+cd portfolio
+PORT=3001 npm run dev
+```
+
+**Problem**: TypeScript errors in portfolio
+
+**Solution**: Ensure you're using Node 18+ and regenerate types
+```bash
+cd portfolio
+rm -rf .next
+npm run dev
+```
+
+**Problem**: Component markdowns not downloading
+
+**Solution**: Check internet connection and retry
+```bash
+npm run download
+```
+
+**Problem**: Build fails with memory issues
+
+**Solution**: Increase Node.js memory limit
+```bash
+NODE_OPTIONS="--max-old-space-size=4096" npm run portfolio:build
+```
+
+## Verification
+
+After installation, verify everything works:
+
+```bash
+# 1. Check root dependencies
+npm list --depth=0
+
+# 2. Check portfolio dependencies
+cd portfolio
+npm list --depth=0
+
+# 3. Verify component markdowns downloaded
+ls -la content/ | wc -l  # Should show 71+ files
+
+# 4. Test development server
+npm run dev  # Should start without errors
+
+# 5. Test production build
+npm run build  # Should complete successfully
 ```
 
 ## Usage
